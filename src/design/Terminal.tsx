@@ -1,5 +1,5 @@
 import type { FormEvent, KeyboardEvent } from 'react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 
 import { SectionHead } from './SectionHead'
@@ -15,6 +15,7 @@ export function Terminal() {
   ])
   const [history, setHistory] = useState<string[]>([])
   const [cursor, setCursor] = useState(0)
+  const draft = useRef('')
   const commands: Record<string, () => React.ReactNode> = {
     help: () =>
       `Commands: about, education, experience, skills, projects, tradesphere, focuspilot, contact, github, linkedin, resume, clear`,
@@ -75,17 +76,18 @@ export function Terminal() {
     setInput('')
   }
   const key = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'ArrowUp') {
+    if (e.key === 'ArrowUp' && cursor > 0) {
       e.preventDefault()
-      const n = Math.max(0, cursor - 1)
-      setCursor(n)
-      setInput(history[n] || '')
+      if (cursor === history.length) draft.current = input
+      const previous = cursor - 1
+      setCursor(previous)
+      setInput(history[previous] ?? '')
     }
-    if (e.key === 'ArrowDown') {
+    if (e.key === 'ArrowDown' && cursor < history.length) {
       e.preventDefault()
-      const n = Math.min(history.length, cursor + 1)
-      setCursor(n)
-      setInput(history[n] || '')
+      const next = cursor + 1
+      setCursor(next)
+      setInput(history[next] ?? draft.current)
     }
   }
   return (

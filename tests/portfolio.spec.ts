@@ -251,6 +251,27 @@ test('the homepage fits the viewport and passes automated accessibility checks',
   }
 })
 
+test('terminal history restores the unfinished command', async ({ page }) => {
+  await page.goto('/')
+  const command = page.getByRole('textbox', { name: 'Terminal command' })
+
+  for (const value of ['help', 'about']) {
+    await command.fill(value)
+    await command.press('Enter')
+    await expect(command).toHaveValue('')
+  }
+
+  await command.fill('pro')
+  await command.press('ArrowUp')
+  await expect(command).toHaveValue('about')
+  await command.press('ArrowUp')
+  await expect(command).toHaveValue('help')
+  await command.press('ArrowDown')
+  await expect(command).toHaveValue('about')
+  await command.press('ArrowDown')
+  await expect(command).toHaveValue('pro')
+})
+
 test('steps through the engineering demo and accepts terminal commands', async ({
   page,
 }) => {
