@@ -1,3 +1,4 @@
+import { projects } from './data'
 import type { FormEvent, KeyboardEvent } from 'react'
 import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
@@ -18,7 +19,7 @@ export function Terminal() {
   const draft = useRef('')
   const commands: Record<string, () => React.ReactNode> = {
     help: () =>
-      `Commands: about, education, experience, skills, projects, tradesphere, focuspilot, contact, github, linkedin, resume, clear`,
+      `Commands: about, education, experience, skills, projects, tradesphere, focuspilot, hardware, contact, github, linkedin, resume, clear`,
     about: () =>
       `Minura Ranaweera — Software Engineering Undergraduate & Full-Stack Developer from Sri Lanka.`,
     education: () =>
@@ -27,11 +28,14 @@ export function Terminal() {
       `Software Development Intern at iCET Sri Lanka — completed six-month internship.`,
     skills: () =>
       `Java · TypeScript · Spring Boot · React · Node.js · Flutter · PostgreSQL · MongoDB · Docker · Testing · CI/CD`,
-    projects: () =>
-      `TradeSphere · Sri Lanka Smart Lost & Found · FocusPilot · LumoSense`,
+    projects: () => projects.map(({ title }) => title).join(' · '),
     tradesphere: () => {
       void navigate('/projects/tradesphere')
       return 'Opening TradeSphere case study…'
+    },
+    hardware: () => {
+      void navigate('/projects/wasantha-hardware')
+      return 'Opening Wasantha Hardware case study…'
     },
     focuspilot: () => {
       void navigate('/projects/focuspilot')

@@ -60,15 +60,7 @@ function ProjectCaseStudy({ project }: { project: Project }) {
         </nav>
         <div>
           <CaseBlock id="problem" index="01" title="Problem being addressed">
-            <p>
-              {project.slug === 'tradesphere'
-                ? 'Business operations need coordinated product, customer, warehouse, and order information. TradeSphere brings those workflows into one system while protecting inventory consistency.'
-                : project.slug === 'smart-lost-and-found-sl'
-                  ? 'Lost-and-found coordination involves disconnected information, trust, privacy, and communication. The platform supports a more structured path from report to verified return.'
-                  : project.slug === 'focuspilot'
-                    ? 'Productivity tools can become dependent on constant connectivity and fragmented workflows. FocusPilot keeps essential planning and focus tools available locally.'
-                    : 'A study environment changes throughout the day. LumoSense explores how physical sensors can adapt lighting and support comfort without constant manual adjustment.'}
-            </p>
+            <p>{project.problem}</p>
           </CaseBlock>
           <CaseBlock id="features" index="02" title="Real features">
             <div className="feature-grid">

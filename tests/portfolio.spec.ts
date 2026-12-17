@@ -26,6 +26,30 @@ test('the skip link moves keyboard focus to the main content on every route', as
   }
 })
 
+test('Wasantha Hardware links to its case study and source', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const card = page.getByRole('article', { name: 'Wasantha Hardware' })
+  await card.getByRole('link', { name: 'View case study' }).click()
+  await expect(page).toHaveURL('/projects/wasantha-hardware')
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Wasantha Hardware' }),
+  ).toBeVisible()
+  await expect(page.getByText(/only lorry/)).toBeVisible()
+  await expect(
+    page.getByRole('link', { name: 'Explore source on GitHub' }),
+  ).toHaveAttribute(
+    'href',
+    'https://github.com/minuraDinupriya/hardware-quote-and-delivery',
+  )
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true)
+})
+
 test('opens a case study from the homepage and preserves browser history', async ({
   page,
 }) => {
