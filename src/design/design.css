@@ -1072,6 +1072,45 @@ em {
   writing-mode: vertical-rl;
   letter-spacing: 0.2em;
 }
+.project-wasantha-hardware {
+  background: #ffdfb5;
+}
+.hardware-preview {
+  display: grid;
+  place-items: center;
+  padding: 48px 5%;
+  background: repeating-linear-gradient(
+    135deg,
+    #253332 0 14px,
+    #293837 14px 28px
+  );
+  border-radius: 14px;
+}
+.hardware-quote {
+  width: min(100%, 440px);
+  padding: clamp(16px, 4vw, 42px);
+  color: #192523;
+  background: #fffaf0;
+  border-top: 9px solid #ff932d;
+  box-shadow: 0 18px 35px #0004;
+  font: clamp(12px, 1.5vw, 16px) var(--mono);
+}
+.hardware-quote strong {
+  display: block;
+  font-size: 1.7em;
+  margin: 16px 0 32px;
+}
+.hardware-quote div {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  gap: 8px;
+}
+.hardware-quote div:last-child {
+  border-top: 1px dashed;
+  padding-top: 20px;
+  font-size: 1.15em;
+}
 .project-tradesphere {
   background: #d9d6ff;
 }

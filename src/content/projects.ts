@@ -12,6 +12,37 @@ export type Project = {
   }[]
 }
 
+export const hardware = {
+  slug: 'wasantha-hardware',
+  name: 'Wasantha Hardware',
+  category: 'Full-stack web',
+  summary:
+    'A hardware shop website for requesting quotes and scheduling deliveries.',
+  stack: [
+    'Java 21',
+    'Spring Boot',
+    'Next.js',
+    'TypeScript',
+    'PostgreSQL',
+    'Docker',
+  ],
+  repository: 'https://github.com/minuraDinupriya/hardware-quote-and-delivery',
+  overview:
+    'Customers can photograph a handwritten materials list or pick items from a catalogue. Shop staff price the order, share a private quote over WhatsApp and book the shop’s lorry once the customer accepts.',
+  highlights: [
+    {
+      title: 'Preserve the agreed price',
+      detail:
+        'Each issued quote stores its own line items so later catalogue edits leave the customer’s price intact.',
+    },
+    {
+      title: 'Prevent overlapping deliveries',
+      detail:
+        'The booking transaction locks the lorry schedule before checking for conflicts and saving a delivery.',
+    },
+  ],
+} satisfies Project
+
 export const projects: readonly Project[] = [
   {
     slug: 'tradesphere',
@@ -117,6 +148,7 @@ export const projects: readonly Project[] = [
       },
     ],
   },
+  hardware,
 ]
 
 export function findProject(slug: string | undefined): Project | undefined {

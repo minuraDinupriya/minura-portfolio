@@ -18,7 +18,7 @@ export function Projects() {
             <em>ENGINEERED SOLUTIONS.</em>
           </>
         }
-        copy="Four projects across full-stack, mobile, and embedded engineering. Built with intent, tested through practice."
+        copy={`${projects.length} projects across full-stack, mobile, and embedded engineering.`}
       />
       <div className="project-list">
         {projects.map((p, i) => (
@@ -28,7 +28,9 @@ export function Projects() {
             key={p.slug}
           >
             <div className="project-meta">
-              <span>{p.number} / 04</span>
+              <span>
+                {p.number} / {String(projects.length).padStart(2, '0')}
+              </span>
               <span>{p.type}</span>
             </div>
             <div className="project-title">
