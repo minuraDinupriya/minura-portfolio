@@ -1457,75 +1457,39 @@ em {
 .analytics b {
   font-size: 12px;
 }
+/* Keep the entire interactive panel above the case study's clipped edge. */
+.case-hero-visual:has(> .lamp-scene) {
+  margin-bottom: 5vw;
+}
+.case-hero:has(.lamp-scene) + .case-intro {
+  padding-top: clamp(60px, 8vw, 120px);
+}
 .lamp-scene {
   position: relative;
-  min-height: 560px;
-  background: linear-gradient(#25241d, #0f0f0d);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(32%, 290px);
+  align-items: center;
+  padding: 36px 4% 24px 0;
+  min-height: 500px;
+  background:
+    radial-gradient(ellipse at 32% 44%, #413a29, transparent 60%),
+    linear-gradient(#20201c, #10110f 76%, #24231d 82%, #121310);
   border-radius: 8px;
   overflow: hidden;
 }
-.lamp-glow {
-  position: absolute;
-  width: 500px;
-  height: 500px;
-  left: 25%;
-  top: -30%;
-  background: radial-gradient(
-    circle,
-    #fff8c2,
-    rgba(255, 212, 92, 0.22) 30%,
-    transparent 68%
-  );
+.study-lamp {
+  width: 100%;
+  max-height: 560px;
+  overflow: visible;
+}
+.lamp-light {
+  opacity: var(--light);
   transition: opacity 0.3s;
-}
-.lamp {
-  position: absolute;
-  left: 24%;
-  top: 15%;
-  width: 260px;
-  height: 380px;
-}
-.lamp-head {
-  position: absolute;
-  width: 140px;
-  height: 50px;
-  background: #c9c6b5;
-  border-radius: 80px 80px 18px 18px;
-  transform: rotate(-15deg);
-}
-.lamp-head i {
-  position: absolute;
-  inset: 28px 12px -8px;
-  background: #fff3ad;
-  filter: blur(5px);
-  border-radius: 50%;
-  box-shadow: 0 20px 80px #ffe46f;
-  transition: opacity 0.3s;
-}
-.lamp-arm {
-  position: absolute;
-  left: 82px;
-  top: 42px;
-  width: 15px;
-  height: 270px;
-  background: #a6a496;
-  transform: rotate(10deg);
-  transform-origin: top;
-}
-.lamp-base {
-  position: absolute;
-  bottom: 20px;
-  left: 50px;
-  width: 120px;
-  height: 20px;
-  border-radius: 50%;
-  background: #a6a496;
 }
 .sensor-panel {
-  position: absolute;
-  right: 5%;
-  bottom: 8%;
-  width: 290px;
+  position: relative;
+  color: #f7f5ed;
+  border-radius: 12px;
   background: rgba(20, 20, 18, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.15);
   padding: 22px;
@@ -2780,16 +2744,12 @@ em {
     min-height: 580px;
   }
   .lamp-scene {
-    min-height: 650px;
-  }
-  .lamp {
-    left: 12%;
-    transform: scale(0.8);
+    grid-template-columns: 1fr;
+    padding: 36px 0 20px;
+    min-height: 0;
   }
   .sensor-panel {
-    right: 5%;
-    left: 5%;
-    width: auto;
+    margin: 0 5%;
   }
   .project-bottom {
     gap: 25px;

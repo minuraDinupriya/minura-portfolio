@@ -26,6 +26,22 @@ test('the skip link moves keyboard focus to the main content on every route', as
   }
 })
 
+test('LumoSense keeps the lamp slider accessible and responds to ambient light', async ({
+  page,
+}) => {
+  await page.goto('/projects/lumosense')
+  const slider = page.getByRole('slider', { name: 'Ambient light' })
+  await expect(slider).toHaveValue('35')
+  await slider.scrollIntoViewIfNeeded()
+  await slider.click({ trial: true })
+  await slider.press('PageUp')
+  await expect(slider).toHaveValue('45')
+  await expect(page.getByText('BRIGHT', { exact: true })).toBeVisible()
+  await slider.press('ArrowLeft')
+  await expect(slider).toHaveValue('44')
+  await expect(page.getByText('LOW LIGHT', { exact: true })).toBeVisible()
+})
+
 test('Wasantha Hardware links to its case study and source', async ({
   page,
 }) => {
