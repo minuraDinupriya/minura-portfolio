@@ -1,5 +1,6 @@
 import { Check, Pause, Play } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { StudyLamp } from './StudyLamp'
 
 function DashboardMockup() {
   return (
@@ -203,14 +204,7 @@ function LampVisual() {
   return (
     <div className="lamp-scene">
       <div className="mock-label">INTERACTIVE SENSOR SIMULATION</div>
-      <div className="lamp-glow" style={{ opacity: brightness / 100 }} />
-      <div className="lamp">
-        <div className="lamp-head">
-          <i style={{ opacity: brightness / 100 }} />
-        </div>
-        <div className="lamp-arm" />
-        <div className="lamp-base" />
-      </div>
+      <StudyLamp brightness={brightness} />
       <div className="sensor-panel">
         <div>
           <span>LDR</span>
