@@ -4,6 +4,16 @@ import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 
 import { SectionHead } from './SectionHead'
+const shortcuts: Record<string, string> = {
+  'smart-lost-and-found-sl': 'lostfound',
+  'wasantha-hardware': 'hardware',
+}
+const projectCommands = projects.map(({ slug, title }) => ({
+  command: shortcuts[slug] ?? slug,
+  slug,
+  title,
+}))
+
 type TerminalLine = { cmd?: string; output: React.ReactNode }
 export function Terminal() {
   const navigate = useNavigate()
@@ -18,8 +28,7 @@ export function Terminal() {
   const [cursor, setCursor] = useState(0)
   const draft = useRef('')
   const commands: Record<string, () => React.ReactNode> = {
-    help: () =>
-      `Commands: about, education, experience, skills, projects, tradesphere, focuspilot, hardware, contact, github, linkedin, resume, clear`,
+    help: () => 'Commands: ' + Object.keys(commands).join(', '),
     about: () =>
       `Minura Ranaweera — Software Engineering Undergraduate & Full-Stack Developer from Sri Lanka.`,
     education: () =>
@@ -28,19 +37,19 @@ export function Terminal() {
       `Software Development Intern at iCET Sri Lanka — completed six-month internship.`,
     skills: () =>
       `Java · TypeScript · Spring Boot · React · Node.js · Flutter · PostgreSQL · MongoDB · Docker · Testing · CI/CD`,
-    projects: () => projects.map(({ title }) => title).join(' · '),
-    tradesphere: () => {
-      void navigate('/projects/tradesphere')
-      return 'Opening TradeSphere case study…'
-    },
-    hardware: () => {
-      void navigate('/projects/wasantha-hardware')
-      return 'Opening Wasantha Hardware case study…'
-    },
-    focuspilot: () => {
-      void navigate('/projects/focuspilot')
-      return 'Opening FocusPilot case study…'
-    },
+    projects: () =>
+      projectCommands
+        .map(({ title, command }) => title + ' (' + command + ')')
+        .join(' · '),
+    ...Object.fromEntries(
+      projectCommands.map(({ command, slug, title }) => [
+        command,
+        () => {
+          void navigate('/projects/' + slug)
+          return 'Opening ' + title + ' case study…'
+        },
+      ]),
+    ),
     contact: () => `minuraranaweera@gmail.com`,
     github: () => {
       window.open(
