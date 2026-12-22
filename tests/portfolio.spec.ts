@@ -291,6 +291,30 @@ test('the homepage fits the viewport and passes automated accessibility checks',
   }
 })
 
+test('terminal lists and opens project shortcuts', async ({ page }) => {
+  const input = page.getByRole('textbox', { name: 'Terminal command' })
+  const output = page.locator('.terminal-body')
+  await page.goto('/')
+  await input.fill('projects')
+  await input.press('Enter')
+  for (const command of [
+    'lumosense',
+    'lostfound',
+    'hardware',
+    'tradesphere',
+    'focuspilot',
+  ]) {
+    await expect(output).toContainText('(' + command + ')')
+  }
+  await input.fill(' LumoSense ')
+  await input.press('Enter')
+  await expect(page).toHaveURL('/projects/lumosense')
+  await page.goBack()
+  await input.fill('lostfound')
+  await input.press('Enter')
+  await expect(page).toHaveURL('/projects/smart-lost-and-found-sl')
+})
+
 test('terminal history restores the unfinished command', async ({ page }) => {
   await page.goto('/')
   const command = page.getByRole('textbox', { name: 'Terminal command' })
