@@ -291,6 +291,33 @@ test('the homepage fits the viewport and passes automated accessibility checks',
   }
 })
 
+test('portrait starts evenly split and respects reduced motion', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const canvas = page.locator('.portrait-canvas')
+  const frame = page.locator('.portrait-frame')
+  const center = 'inset(0px 0px 0px 50%)'
+  await expect(
+    page.getByRole('img', { name: 'Portrait of Minura Ranaweera' }),
+  ).toBeVisible()
+  await expect(canvas).toBeVisible()
+  await expect(canvas).toHaveCSS('clip-path', center)
+  if (process.env.PLAYWRIGHT_CAPTURE === '1') {
+    await frame.screenshot({
+      path: test.info().outputPath('split.png'),
+      animations: 'disabled',
+    })
+  }
+  await frame.hover({ position: { x: 80, y: 150 } })
+  await expect(canvas).toHaveCSS('clip-path', center)
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await frame.hover({ position: { x: 90, y: 150 } })
+  await expect(canvas).not.toHaveCSS('clip-path', center)
+  await page.mouse.move(0, 0)
+  await expect(canvas).toHaveCSS('clip-path', center)
+})
+
 test('terminal lists and opens project shortcuts', async ({ page }) => {
   const input = page.getByRole('textbox', { name: 'Terminal command' })
   const output = page.locator('.terminal-body')

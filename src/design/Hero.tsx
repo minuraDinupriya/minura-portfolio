@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react'
 import type { MouseEvent } from 'react'
 import { useEffect, useRef, useState } from 'react'
+import { PortraitCanvas } from './PortraitCanvas'
 import portraitSrc from './assets/minura-portrait.webp'
 
 import { resumeDownload as resumePath } from '../app/site'
@@ -100,6 +101,7 @@ export function CoreVisual() {
 }
 
 function HeroPortrait() {
+  const image = useRef<HTMLImageElement>(null)
   const ref = useRef<HTMLElement>(null)
   const move = (e: MouseEvent) => {
     const r = ref.current?.getBoundingClientRect()
@@ -122,6 +124,7 @@ function HeroPortrait() {
     >
       <div className="portrait-frame">
         <img
+          ref={image}
           src={portraitSrc}
           alt="Portrait of Minura Ranaweera"
           width={900}
@@ -129,14 +132,12 @@ function HeroPortrait() {
           fetchPriority="high"
           decoding="async"
         />
+        <PortraitCanvas image={image} />
         <span className="portrait-scanline" aria-hidden="true" />
         <span className="portrait-corner tl" aria-hidden="true" />
         <span className="portrait-corner tr" aria-hidden="true" />
         <span className="portrait-corner bl" aria-hidden="true" />
         <span className="portrait-corner br" aria-hidden="true" />
-        <span className="portrait-tag" aria-hidden="true">
-          MR / PROFILE_01
-        </span>
       </div>
       <figcaption>
         <span>
