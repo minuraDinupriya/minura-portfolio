@@ -1981,6 +1981,7 @@ em {
   font: 12px/1.6 var(--mono);
 }
 .terminal-line {
+  overflow-wrap: anywhere;
   margin-bottom: 13px;
 }
 .terminal-line b {
