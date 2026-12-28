@@ -342,6 +342,40 @@ test('terminal lists and opens project shortcuts', async ({ page }) => {
   await expect(page).toHaveURL('/projects/smart-lost-and-found-sl')
 })
 
+test('terminal keeps long output wrapped and the next prompt visible', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const terminal = page.locator('.terminal-body')
+  const input = page.getByRole('textbox', { name: 'Terminal command' })
+  const longCommand = 'x'.repeat(300)
+  await input.fill(longCommand)
+  await input.press('Enter')
+  await expect(terminal).toContainText('Command not found: ' + longCommand)
+  expect(
+    await terminal.evaluate((el) => el.scrollWidth <= el.clientWidth),
+  ).toBe(true)
+
+  for (let i = 0; i < 8; i++) {
+    await input.fill('help')
+    await input.press('Enter')
+  }
+  await expect(input).toBeFocused()
+  await expect
+    .poll(() =>
+      terminal.evaluate(
+        (el) =>
+          el.scrollHeight > el.clientHeight &&
+          el.scrollHeight - el.scrollTop - el.clientHeight < 2,
+      ),
+    )
+    .toBe(true)
+  await input.fill('clear')
+  await input.press('Enter')
+  await expect(terminal.locator('.terminal-line')).toHaveCount(0)
+  await expect(input).toBeFocused()
+})
+
 test('terminal history restores the unfinished command', async ({ page }) => {
   await page.goto('/')
   const command = page.getByRole('textbox', { name: 'Terminal command' })

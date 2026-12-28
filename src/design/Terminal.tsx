@@ -1,6 +1,6 @@
 import { projects } from './data'
 import type { FormEvent, KeyboardEvent } from 'react'
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 
 import { SectionHead } from './SectionHead'
@@ -27,6 +27,13 @@ export function Terminal() {
   const [history, setHistory] = useState<string[]>([])
   const [cursor, setCursor] = useState(0)
   const draft = useRef('')
+  const panel = useRef<HTMLDivElement>(null)
+
+  useLayoutEffect(() => {
+    const element = panel.current
+    if (element) element.scrollTop = element.scrollHeight
+  }, [lines])
+
   const commands: Record<string, () => React.ReactNode> = {
     help: () => 'Commands: ' + Object.keys(commands).join(', '),
     about: () =>
@@ -123,7 +130,7 @@ export function Terminal() {
           <i />
           <span>minura@portfolio:~</span>
         </div>
-        <div className="terminal-body" aria-live="polite">
+        <div ref={panel} className="terminal-body" aria-live="polite">
           {lines.map((l, i) => (
             <div className="terminal-line" key={i}>
               {l.cmd && (
