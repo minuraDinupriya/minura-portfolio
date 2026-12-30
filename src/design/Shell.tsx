@@ -3,7 +3,9 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router'
 
 import { resumeDownload as resumePath } from '../app/site'
+import { FluidCursor } from './FluidCursor'
 import { Monogram } from './Icons'
+
 function Nav() {
   const [open, setOpen] = useState(false)
   const trigger = useRef<HTMLButtonElement>(null)
@@ -80,23 +82,6 @@ function Nav() {
   )
 }
 
-function Cursor() {
-  const dot = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const move = (e: PointerEvent) => {
-      if (dot.current)
-        dot.current.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`
-    }
-    window.addEventListener('pointermove', move)
-    return () => window.removeEventListener('pointermove', move)
-  }, [])
-  return (
-    <div className="cursor" ref={dot} aria-hidden="true">
-      <span>VIEW</span>
-    </div>
-  )
-}
-
 export function AppShell() {
   const { pathname, hash, key } = useLocation()
   const fragmentNavigationKey = hash ? key : undefined
@@ -114,7 +99,7 @@ export function AppShell() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Cursor />
+      <FluidCursor />
       <Nav />
       <Outlet />
     </>
