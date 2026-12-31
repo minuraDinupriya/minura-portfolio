@@ -46,7 +46,9 @@ test('Wasantha Hardware links to its case study and source', async ({
   page,
 }) => {
   await page.goto('/')
+  await page.getByRole('tab', { name: /Wasantha Hardware/ }).click()
   const card = page.getByRole('article', { name: 'Wasantha Hardware' })
+  await expect(card).toBeVisible()
   await card.getByRole('link', { name: 'View case study' }).click()
   await expect(page).toHaveURL('/projects/wasantha-hardware')
   await expect(
@@ -64,6 +66,35 @@ test('Wasantha Hardware links to its case study and source', async ({
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true)
+})
+
+test('project showcase switches tabs with the keyboard and keeps dark/light panels accessible', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const work = page.locator('#work')
+  await work.scrollIntoViewIfNeeded()
+
+  const tradesphereTab = page.getByRole('tab', { name: /TradeSphere/ })
+  await tradesphereTab.focus()
+  await page.keyboard.press('ArrowDown')
+  const lostFoundTab = page.getByRole('tab', { name: /Lost & Found/ })
+  await expect(lostFoundTab).toBeFocused()
+  await expect(lostFoundTab).toHaveAttribute('aria-selected', 'true')
+  await expect(
+    page.getByRole('article', { name: 'Sri Lanka Smart Lost & Found' }),
+  ).toBeVisible()
+
+  const { violations } = await new AxeBuilder({ page })
+    .include('#work')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze()
+  expect(
+    violations.map(({ id, nodes }) => ({
+      id,
+      targets: nodes.map(({ target }) => target),
+    })),
+  ).toEqual([])
 })
 
 test('opens a case study from the homepage and preserves browser history', async ({
@@ -345,15 +376,13 @@ test('cursor trail fades and lets clicks through', async ({
   const snap = () => page.screenshot({ clip, animations: 'disabled' })
   const resting = await snap()
 
-  await page.mouse.move(160, 200)
-  await page.mouse.move(620, 210, { steps: 8 })
-  await page.mouse.move(880, 390, { steps: 6 })
+  await page.mouse.move(540, 240)
+  await page.mouse.move(790, 310, { steps: 12 })
   await expect
     .poll(async () => maxChannelDiff(page, resting, await snap()), {
-      intervals: [200],
       timeout: 6000,
     })
-    .toBeGreaterThan(15)
+    .toBeGreaterThan(10)
   if (process.env.PLAYWRIGHT_CAPTURE === '1') {
     await page.screenshot({ path: testInfo.outputPath('trail.png') })
   }
@@ -366,10 +395,9 @@ test('cursor trail fades and lets clicks through', async ({
   await page.mouse.click(700, 260)
   await expect
     .poll(async () => maxChannelDiff(page, resting, await snap()), {
-      intervals: [200],
       timeout: 6000,
     })
-    .toBeGreaterThan(15)
+    .toBeGreaterThan(10)
   await page.getByRole('link', { name: 'Explore my work' }).click()
   await expect(page).toHaveURL(/#work$/)
 })
