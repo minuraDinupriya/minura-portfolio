@@ -34,7 +34,7 @@ export function ToolkitConstellationSection() {
         }
         copy="No arbitrary percentages. Select a technology to see real project evidence."
       />
-      <div className="constellation">
+      <div className="constellation reveal">
         <div
           className="constellation-map"
           role="group"
@@ -98,8 +98,16 @@ export function ToolkitConstellationSection() {
         </div>
       </div>
       <div className="toolkit-list">
-        {toolkitGroups.map((group) => (
-          <div key={group.title}>
+        {toolkitGroups.map((group, index) => (
+          <div
+            key={group.title}
+            className="reveal"
+            style={
+              {
+                '--reveal-delay': `${Math.min(index * 55, 220)}ms`,
+              } as CSSProperties
+            }
+          >
             <span>{group.title}</span>
             <p>{group.items.join(' · ')}</p>
           </div>

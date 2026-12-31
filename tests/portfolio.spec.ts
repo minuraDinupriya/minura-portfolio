@@ -546,6 +546,44 @@ test('terminal history restores the unfinished command', async ({ page }) => {
   await expect(command).toHaveValue('pro')
 })
 
+test('respects reduced motion for reveals and Lost & Found SVG packet motion', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+
+  const hiddenReveals = await page.evaluate(() => {
+    const nodes = Array.from(document.querySelectorAll('.reveal'))
+    return nodes.filter((node) => getComputedStyle(node).opacity !== '1').length
+  })
+  expect(hiddenReveals).toBe(0)
+
+  await page.getByRole('tab', { name: /Lost & Found/ }).click()
+  await expect(page.locator('#work animateMotion')).toHaveCount(0)
+})
+
+test('dynamic class updates keep revealed lab and showcase panels visible', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto('/')
+  const skip = page.getByRole('button', { name: /Skip intro/ })
+  if (await skip.isVisible().catch(() => false)) await skip.click()
+
+  const showcase = page.locator('.showcase-shell')
+  await showcase.scrollIntoViewIfNeeded()
+  await page.getByRole('tab', { name: /Lost & Found/ }).click()
+  await expect(showcase).toHaveAttribute('data-revealed', 'true')
+  await expect(showcase).toHaveCSS('opacity', '1')
+
+  const lab = page.locator('.lab-console')
+  await lab.scrollIntoViewIfNeeded()
+  await page.getByRole('button', { name: /Start simulation/ }).click()
+  await expect(lab).toHaveAttribute('data-revealed', 'true')
+  await expect(lab).toHaveCSS('opacity', '1')
+  await page.getByRole('button', { name: /Pause/ }).click()
+})
+
 test('steps through the engineering demo and accepts terminal commands', async ({
   page,
 }) => {

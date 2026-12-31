@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { Fragment } from 'react'
 import { SectionHead } from '../../components/SectionHead'
 import { education, internship } from '../../content/profile'
@@ -17,7 +18,7 @@ export function JourneySection() {
         }
       />
       <div className="journey-grid">
-        <div className="journey-feature">
+        <div className="journey-feature reveal">
           <span>INDUSTRY EXPERIENCE / {internship.durationLabel}</span>
           <h3>{internship.role}</h3>
           <h4>{internship.organization}</h4>
@@ -29,8 +30,16 @@ export function JourneySection() {
           </div>
         </div>
         <div className="timeline">
-          {education.map((entry) => (
-            <article key={entry.id}>
+          {education.map((entry, index) => (
+            <article
+              key={entry.id}
+              className="reveal"
+              style={
+                {
+                  '--reveal-delay': `${Math.min((index + 1) * 70, 210)}ms`,
+                } as CSSProperties
+              }
+            >
               <span>{entry.period}</span>
               <h3>{entry.compactTitle}</h3>
               <p>

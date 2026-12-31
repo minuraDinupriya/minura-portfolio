@@ -31,6 +31,20 @@ describe('EngineeringLabSection', () => {
     expect(screen.getByText('01 — REQUEST')).toBeVisible()
   })
 
+  it('advances immediately when starting the simulation and allows pausing', async () => {
+    const user = userEvent.setup()
+    render(<EngineeringLabSection />)
+
+    await user.click(screen.getByRole('button', { name: /Start simulation/ }))
+    expect(screen.getByText('PROCESSING')).toBeVisible()
+    expect(
+      screen.getByText('{ stage: "React Frontend", processing: true }'),
+    ).toBeVisible()
+
+    await user.click(screen.getByRole('button', { name: /Pause/ }))
+    expect(screen.getByText('READY')).toBeVisible()
+  })
+
   it('switches between architectural decision tabs with accessible pressed state', async () => {
     const user = userEvent.setup()
     render(<EngineeringLabSection />)

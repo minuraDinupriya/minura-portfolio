@@ -13,6 +13,7 @@ const DARK_PROJECT_SLUGS = new Set(['smart-lost-and-found-sl', 'lumosense'])
 
 export function ProjectsSection() {
   const [activeIndex, setActiveIndex] = useState(0)
+  const [direction, setDirection] = useState<1 | -1>(1)
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
 
   const activeProject = projects[activeIndex] ?? projects[0]
@@ -25,7 +26,10 @@ export function ProjectsSection() {
 
   function selectIndex(nextIndex: number, moveFocus = false) {
     const wrapped = (nextIndex + totalCount) % totalCount
-    setActiveIndex(wrapped)
+    if (wrapped !== activeIndex) {
+      setDirection(nextIndex >= activeIndex ? 1 : -1)
+      setActiveIndex(wrapped)
+    }
     if (moveFocus) {
       tabRefs.current[wrapped]?.focus()
     }
@@ -66,8 +70,13 @@ export function ProjectsSection() {
       />
 
       <div
-        className={`showcase-shell ${isDark ? 'is-dark' : 'is-light'}`}
-        style={{ '--project': activeProject.color } as CSSProperties}
+        className={`showcase-shell reveal ${isDark ? 'is-dark' : 'is-light'}`}
+        style={
+          {
+            '--project': activeProject.color,
+            '--slide-dir': direction,
+          } as CSSProperties
+        }
       >
         <div
           id="project-panel"

@@ -20,7 +20,9 @@ export function useRequestSimulation(totalSteps: number) {
   }, [running, step, totalSteps])
 
   function start() {
-    if (step < totalSteps) setRunning(true)
+    if (step >= totalSteps) return
+    if (step === 0) setStep(1)
+    setRunning(true)
   }
 
   function pause() {
