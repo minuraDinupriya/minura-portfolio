@@ -1,4 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
+import type { CSSProperties } from 'react'
 import { ExternalLink } from '../../components/ExternalLink'
 import { Github } from '../../components/Icons'
 import { SectionHead } from '../../components/SectionHead'
@@ -25,8 +26,17 @@ export function OpenSourceSection() {
         copy="Real repositories, accurate summaries, and no invented statistics."
       />
       <div className="repo-list">
-        {publicRepos.map((project) => (
-          <ExternalLink href={project.repository} key={project.slug}>
+        {publicRepos.map((project, index) => (
+          <ExternalLink
+            href={project.repository}
+            key={project.slug}
+            className="reveal"
+            style={
+              {
+                '--reveal-delay': `${Math.min(index * 60, 240)}ms`,
+              } as CSSProperties
+            }
+          >
             <div>
               <Github size={20} />
               <span>PUBLIC REPOSITORY</span>

@@ -4,7 +4,7 @@ export function PortfolioEvidenceSection() {
   return (
     <section className="section behind">
       <div className="behind-number">05</div>
-      <div>
+      <div className="reveal">
         <span>BEHIND THIS PORTFOLIO</span>
         <h2>
           The experience is
@@ -12,7 +12,10 @@ export function PortfolioEvidenceSection() {
           part of the evidence.
         </h2>
       </div>
-      <div>
+      <div
+        className="reveal"
+        style={{ '--reveal-delay': '80ms' } as React.CSSProperties}
+      >
         <p>
           Built as a component-based React and TypeScript application with
           routed case studies, native SVG visualizations, responsive layouts,

@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react'
+
 const NETWORK_NODES: readonly [number, number][] = [
   [85, 90],
   [200, 210],
@@ -11,7 +13,28 @@ const NETWORK_NODES: readonly [number, number][] = [
 
 const NETWORK_LEGEND = ['ITEM REPORT', 'VERIFICATION', 'MESSAGE'] as const
 
+function usePrefersReducedMotion(): boolean {
+  const [reduced, setReduced] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ??
+        false),
+  )
+
+  useEffect(() => {
+    const query = window.matchMedia?.('(prefers-reduced-motion: reduce)')
+    if (!query) return
+    const update = (event: MediaQueryListEvent) => setReduced(event.matches)
+    query.addEventListener('change', update)
+    return () => query.removeEventListener('change', update)
+  }, [])
+
+  return reduced
+}
+
 export function LostFoundVisual() {
+  const reducedMotion = usePrefersReducedMotion()
+
   return (
     <div className="network-visual">
       <div className="network-copy">
@@ -35,12 +58,19 @@ export function LostFoundVisual() {
             />
           </g>
         ))}
-        <circle className="packet" r="6">
-          <animateMotion
-            dur="4s"
-            repeatCount="indefinite"
-            path="M85 90C190 20 260 180 340 125S465 40 560 92"
-          />
+        <circle
+          className="packet"
+          cx={reducedMotion ? 85 : undefined}
+          cy={reducedMotion ? 90 : undefined}
+          r="6"
+        >
+          {!reducedMotion && (
+            <animateMotion
+              dur="4s"
+              repeatCount="indefinite"
+              path="M85 90C190 20 260 180 340 125S465 40 560 92"
+            />
+          )}
         </circle>
       </svg>
       <div className="network-legend">
