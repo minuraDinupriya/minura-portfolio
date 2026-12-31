@@ -1,18 +1,25 @@
+import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
 import { profile } from '../content/profile'
 import { usePageMetadata } from './use-page-metadata'
 
 export function NotFoundPage() {
   usePageMetadata(
-    'Page not found | ' + profile.name,
+    `Page not found | ${profile.name}`,
     'This portfolio page is unavailable.',
   )
 
   return (
-    <section className="route-content" aria-labelledby="not-found">
-      <h1 id="not-found">Page not found</h1>
-      <p>The address may have changed or been entered incorrectly.</p>
-      <Link to="/">Return to the portfolio</Link>
-    </section>
+    <main className="not-found" id="main" tabIndex={-1}>
+      <span>404 / LOST NODE</span>
+      <h1>
+        This route left
+        <br />
+        the system.
+      </h1>
+      <Link to="/">
+        Return to portfolio <ArrowRight />
+      </Link>
+    </main>
   )
 }

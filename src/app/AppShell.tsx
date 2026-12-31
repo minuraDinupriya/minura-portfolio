@@ -1,43 +1,30 @@
-import { useEffect, useRef } from 'react'
-import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router'
-import { profile } from '../content/profile'
+import { useEffect } from 'react'
+import { Outlet, useLocation } from 'react-router'
+import { FluidCursor } from '../components/FluidCursor'
 import { SiteHeader } from './SiteHeader'
 
 export function AppShell() {
-  const { pathname, hash, search, key } = useLocation()
-  const previousKey = useRef<string | undefined>(undefined)
-  const main = useRef<HTMLElement>(null)
+  const { pathname, hash, key } = useLocation()
+  const fragmentNavigationKey = hash ? key : undefined
 
   useEffect(() => {
-    const before = previousKey.current
-    previousKey.current = key
-
-    if (hash) {
-      // ScrollRestoration handles the position; focus announces the target for keyboard users.
-      document.getElementById(hash.slice(1))?.focus({ preventScroll: true })
-    } else if (before && before !== key) {
-      main.current?.focus({ preventScroll: true })
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+    } else {
+      const target = document.getElementById(hash.slice(1))
+      target?.scrollIntoView()
+      target?.focus({ preventScroll: true })
     }
-  }, [hash, key])
+  }, [pathname, hash, fragmentNavigationKey])
 
   return (
     <>
-      <a className="skip-link" href="#main-content">
+      <a className="skip-link" href="#main">
         Skip to content
       </a>
+      <FluidCursor />
       <SiteHeader />
-      <main className="shell" id="main-content" ref={main} tabIndex={-1}>
-        <Outlet />
-      </main>
-      <footer className="site-footer">
-        <div className="shell footer-inner">
-          <p>
-            {profile.name} · {profile.location}
-          </p>
-          <Link to={{ pathname, search, hash: '#top' }}>Back to top</Link>
-        </div>
-      </footer>
-      <ScrollRestoration />
+      <Outlet />
     </>
   )
 }

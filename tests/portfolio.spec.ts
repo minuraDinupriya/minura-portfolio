@@ -291,6 +291,74 @@ test('the homepage fits the viewport and passes automated accessibility checks',
   }
 })
 
+test('cursor trail fades and lets clicks through', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'Mouse interaction')
+  await page.goto('/')
+  const trail = page.locator('.fluid-cursor')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await expect(trail).toBeVisible()
+  const hasInk = () =>
+    trail.evaluate((el) => {
+      const canvas = el as HTMLCanvasElement
+      return canvas
+        .getContext('2d')
+        ?.getImageData(0, 0, canvas.width, canvas.height)
+        .data.some((value) => value > 0)
+    })
+  await page.mouse.move(160, 200)
+  await page.mouse.move(620, 210, { steps: 8 })
+  await page.mouse.move(880, 390, { steps: 6 })
+  await expect.poll(hasInk).toBe(true)
+  if (process.env.PLAYWRIGHT_CAPTURE === '1') {
+    await page.screenshot({ path: testInfo.outputPath('trail.png') })
+  }
+  await expect.poll(hasInk).toBe(false)
+  await page.mouse.click(800, 250)
+  await expect.poll(hasInk).toBe(true)
+  await page.getByRole('link', { name: 'Explore my work' }).click()
+  await expect(page).toHaveURL(/#work$/)
+})
+
+test('cursor stays active with reduced motion and a previous off setting', async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'Mouse interaction')
+  await page.goto('/')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.evaluate(() => localStorage.setItem('portfolio.cursor', 'off'))
+  await page.reload()
+  await expect(page.getByRole('button', { name: /Cursor FX/ })).toHaveCount(0)
+  const trail = page.locator('.fluid-cursor')
+  await expect(trail).toBeVisible()
+  await page.mouse.move(240, 300)
+  await expect
+    .poll(() =>
+      trail.evaluate((el) => {
+        const canvas = el as HTMLCanvasElement
+        return canvas
+          .getContext('2d')!
+          .getImageData(0, 0, canvas.width, canvas.height)
+          .data.some((value, index) => index % 4 === 3 && value > 80)
+      }),
+    )
+    .toBe(true)
+})
+
+test('touch input does not create a cursor trail', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'Touch interaction')
+  await page.goto('/')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  const canvas = page.locator('.fluid-cursor')
+  const initial = await canvas.evaluate((el) => (el as HTMLCanvasElement).width)
+  await page.touchscreen.tap(120, 280)
+  await expect(canvas).toHaveJSProperty('width', initial)
+})
+
 test('portrait starts evenly split and respects reduced motion', async ({
   page,
 }) => {

@@ -1,6 +1,6 @@
 # Design implementation
 
-The visual reference is [the Figma Make project](https://www.figma.com/make/uRxWP3ae3vYJduuAduAn9J/Build-Minura%E2%80%99s-Engineering-Portfolio?t=1z8tp2yNTJier8vr-1). The implementation uses the downloaded Make source. The exported portrait, favicon, responsive CSS, project mockups, and motion are retained. The source screens are split by section in `src/design/`, and the portfolio uses the existing PDF and HTML résumé instead of the export placeholder.
+The visual reference is [the Figma Make project](https://www.figma.com/make/uRxWP3ae3vYJduuAduAn9J/Build-Minura%E2%80%99s-Engineering-Portfolio?t=1z8tp2yNTJier8vr-1). The implementation uses the downloaded Make source. The exported portrait, favicon, responsive CSS, project mockups, and motion are retained. The source screens are organized into feature modules in `src/features/`, shared primitives in `src/components/`, and centralized typed data in `src/content/`, and the portfolio uses the existing PDF and HTML résumé instead of the export placeholder.
 
 ## Visual review
 
