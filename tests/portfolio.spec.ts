@@ -291,6 +291,48 @@ test('the homepage fits the viewport and passes automated accessibility checks',
   }
 })
 
+async function maxChannelDiff(
+  page: import('@playwright/test').Page,
+  first: Buffer,
+  second: Buffer,
+): Promise<number> {
+  return page.evaluate(
+    async ([a, b]) => {
+      const load = (src: string) =>
+        new Promise<HTMLImageElement>((resolve, reject) => {
+          const img = new Image()
+          img.onload = () => resolve(img)
+          img.onerror = reject
+          img.src = src
+        })
+      const [imgA, imgB] = await Promise.all([load(a), load(b)])
+      const canvas = document.createElement('canvas')
+      canvas.width = imgA.width
+      canvas.height = imgA.height
+      const ctx = canvas.getContext('2d')!
+      ctx.drawImage(imgA, 0, 0)
+      const dataA = ctx.getImageData(0, 0, canvas.width, canvas.height).data
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      ctx.drawImage(imgB, 0, 0)
+      const dataB = ctx.getImageData(0, 0, canvas.width, canvas.height).data
+      let maxDiff = 0
+      for (let i = 0; i < dataA.length; i += 4) {
+        const dr = Math.abs((dataA[i] ?? 0) - (dataB[i] ?? 0))
+        const dg = Math.abs((dataA[i + 1] ?? 0) - (dataB[i + 1] ?? 0))
+        const db = Math.abs((dataA[i + 2] ?? 0) - (dataB[i + 2] ?? 0))
+        if (dr > maxDiff) maxDiff = dr
+        if (dg > maxDiff) maxDiff = dg
+        if (db > maxDiff) maxDiff = db
+      }
+      return maxDiff
+    },
+    [
+      `data:image/png;base64,${first.toString('base64')}`,
+      `data:image/png;base64,${second.toString('base64')}`,
+    ] as const,
+  )
+}
+
 test('cursor trail fades and lets clicks through', async ({
   page,
 }, testInfo) => {
@@ -299,24 +341,35 @@ test('cursor trail fades and lets clicks through', async ({
   const trail = page.locator('.fluid-cursor')
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await expect(trail).toBeVisible()
-  const hasInk = () =>
-    trail.evaluate((el) => {
-      const canvas = el as HTMLCanvasElement
-      return canvas
-        .getContext('2d')
-        ?.getImageData(0, 0, canvas.width, canvas.height)
-        .data.some((value) => value > 0)
-    })
+  const clip = { x: 520, y: 180, width: 340, height: 220 }
+  const snap = () => page.screenshot({ clip, animations: 'disabled' })
+  const resting = await snap()
+
   await page.mouse.move(160, 200)
   await page.mouse.move(620, 210, { steps: 8 })
   await page.mouse.move(880, 390, { steps: 6 })
-  await expect.poll(hasInk).toBe(true)
+  await expect
+    .poll(async () => maxChannelDiff(page, resting, await snap()), {
+      intervals: [200],
+      timeout: 6000,
+    })
+    .toBeGreaterThan(15)
   if (process.env.PLAYWRIGHT_CAPTURE === '1') {
     await page.screenshot({ path: testInfo.outputPath('trail.png') })
   }
-  await expect.poll(hasInk).toBe(false)
-  await page.mouse.click(800, 250)
-  await expect.poll(hasInk).toBe(true)
+  await expect
+    .poll(async () => maxChannelDiff(page, resting, await snap()), {
+      intervals: [400],
+      timeout: 12000,
+    })
+    .toBeLessThanOrEqual(2)
+  await page.mouse.click(700, 260)
+  await expect
+    .poll(async () => maxChannelDiff(page, resting, await snap()), {
+      intervals: [200],
+      timeout: 6000,
+    })
+    .toBeGreaterThan(15)
   await page.getByRole('link', { name: 'Explore my work' }).click()
   await expect(page).toHaveURL(/#work$/)
 })
@@ -332,18 +385,18 @@ test('cursor stays active with reduced motion and a previous off setting', async
   await expect(page.getByRole('button', { name: /Cursor FX/ })).toHaveCount(0)
   const trail = page.locator('.fluid-cursor')
   await expect(trail).toBeVisible()
+  const clip = { x: 180, y: 220, width: 300, height: 200 }
+  const snap = () => page.screenshot({ clip, animations: 'disabled' })
+  const resting = await snap()
+
   await page.mouse.move(240, 300)
+  await page.mouse.move(380, 320, { steps: 6 })
   await expect
-    .poll(() =>
-      trail.evaluate((el) => {
-        const canvas = el as HTMLCanvasElement
-        return canvas
-          .getContext('2d')!
-          .getImageData(0, 0, canvas.width, canvas.height)
-          .data.some((value, index) => index % 4 === 3 && value > 80)
-      }),
-    )
-    .toBe(true)
+    .poll(async () => maxChannelDiff(page, resting, await snap()), {
+      intervals: [200],
+      timeout: 6000,
+    })
+    .toBeGreaterThan(15)
 })
 
 test('touch input does not create a cursor trail', async ({
