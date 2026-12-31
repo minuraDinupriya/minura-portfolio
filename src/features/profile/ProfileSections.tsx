@@ -39,7 +39,7 @@ export function EducationSection() {
         Education
       </h2>
       {education.map((item) => (
-        <article key={item.qualification}>
+        <article key={item.id}>
           <h3>{item.qualification}</h3>
           <p>{item.institution}</p>
           {item.detail && <p>{item.detail}</p>}
@@ -54,7 +54,7 @@ export function EducationSection() {
 export function ContactSection({
   includeResume = true,
 }: {
-  includeResume?: boolean
+  readonly includeResume?: boolean
 }) {
   return (
     <section aria-labelledby="contact">
@@ -66,7 +66,7 @@ export function ContactSection({
       </p>
       <ul className="link-list">
         <li>
-          <a href={'mailto:' + profile.email}>{profile.email}</a>
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
         </li>
         <li>
           <ExternalLink href={profile.github}>GitHub</ExternalLink>

@@ -1,6 +1,6 @@
 import { createBrowserRouter } from 'react-router'
-import { Home } from '../design/Home'
-import { AppShell } from '../design/Shell'
+import { HomePage } from '../features/home/HomePage'
+import { AppShell } from './AppShell'
 import { LoadingPage, RouteErrorPage } from './RouteStatusPages'
 
 export const router = createBrowserRouter([
@@ -9,11 +9,12 @@ export const router = createBrowserRouter([
     ErrorBoundary: RouteErrorPage,
     HydrateFallback: LoadingPage,
     children: [
-      { index: true, Component: Home },
+      { index: true, Component: HomePage },
       {
         path: 'projects/:slug',
         lazy: async () => ({
-          Component: (await import('../design/CaseStudy')).CaseStudy,
+          Component: (await import('../features/projects/CaseStudyPage'))
+            .CaseStudyPage,
         }),
       },
       {
@@ -23,7 +24,7 @@ export const router = createBrowserRouter([
       {
         path: '*',
         lazy: async () => ({
-          Component: (await import('../design/CaseStudy')).NotFound,
+          Component: (await import('./NotFoundPage')).NotFoundPage,
         }),
       },
     ],
