@@ -1,10 +1,13 @@
 import { useEffect, useRef } from 'react'
 import type { RefObject } from 'react'
 
-type Props = { image: RefObject<HTMLImageElement | null> }
+type PortraitCanvasProps = {
+  readonly image: RefObject<HTMLImageElement | null>
+}
 
-export function PortraitCanvas({ image }: Props) {
+export function PortraitCanvas({ image }: PortraitCanvasProps) {
   const canvas = useRef<HTMLCanvasElement>(null)
+
   useEffect(() => {
     const photo = image.current
     const screen = canvas.current
@@ -19,6 +22,7 @@ export function PortraitCanvas({ image }: Props) {
     const step = 10
     const rows = 75
     const cols = width / step
+
     function sample() {
       if (!photo?.naturalWidth || !ctx || !screen) return
       const source = document.createElement('canvas')
@@ -32,6 +36,7 @@ export function PortraitCanvas({ image }: Props) {
       ctx.fillRect(0, 0, width, height)
       ctx.font = 'bold 16px monospace'
       const glyphs = ' .:;+=*#%@'
+
       for (let i = 0; i < cols * rows; i++) {
         const r = pixels[i * 4] ?? 0
         const g = pixels[i * 4 + 1] ?? 0
@@ -64,17 +69,20 @@ export function PortraitCanvas({ image }: Props) {
       const fraction = (event.clientX - bounds.left) / bounds.width
       screen?.style.setProperty(
         '--split',
-        Math.max(0, Math.min(1, fraction)) * 100 + '%',
+        `${Math.max(0, Math.min(1, fraction)) * 100}%`,
       )
     }
+
     function reset() {
       screen?.style.removeProperty('--split')
     }
+
     if (photo.complete) sample()
     else photo.addEventListener('load', sample)
     surface.addEventListener('pointermove', move)
     surface.addEventListener('pointerleave', reset)
     surface.addEventListener('pointercancel', reset)
+
     return () => {
       photo.removeEventListener('load', sample)
       surface.removeEventListener('pointermove', move)
@@ -82,6 +90,7 @@ export function PortraitCanvas({ image }: Props) {
       surface.removeEventListener('pointercancel', reset)
     }
   }, [image])
+
   return (
     <canvas
       ref={canvas}

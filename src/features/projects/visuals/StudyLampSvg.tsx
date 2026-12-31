@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 
-export function StudyLamp({ brightness }: { brightness: number }) {
+export function StudyLampSvg({ brightness }: { readonly brightness: number }) {
   return (
     <svg
       className="study-lamp"

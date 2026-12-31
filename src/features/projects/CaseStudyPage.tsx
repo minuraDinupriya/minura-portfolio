@@ -1,27 +1,37 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
+import type { CSSProperties, ReactNode } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
-import { projects, type Project } from './data'
+import { NotFoundPage } from '../../app/NotFoundPage'
+import { caseStudySections } from '../../app/site'
+import { usePageMetadata } from '../../app/use-page-metadata'
+import { ExternalLink } from '../../components/ExternalLink'
+import { Github } from '../../components/Icons'
+import { profile } from '../../content/profile'
+import {
+  findProject,
+  getNextProject,
+  type Project,
+} from '../../content/projects'
+import { projectPath } from './project-path'
+import { ProjectVisual } from './visuals/ProjectVisual'
 
-import { usePageMetadata } from '../app/use-page-metadata'
-import { profile } from '../content/profile'
-import { Github } from './Icons'
-import { ProjectVisual } from './ProjectVisual'
-export function CaseStudy() {
+export function CaseStudyPage() {
   const { slug } = useParams()
-  const project = projects.find((p) => p.slug === slug)
-  return project ? <ProjectCaseStudy project={project} /> : <NotFound />
+  const project = findProject(slug)
+  return project ? <ProjectCaseStudy project={project} /> : <NotFoundPage />
 }
 
-function ProjectCaseStudy({ project }: { project: Project }) {
+function ProjectCaseStudy({ project }: { readonly project: Project }) {
   const { search } = useLocation()
-  usePageMetadata(project.title + ' | ' + profile.name, project.description)
+  usePageMetadata(`${project.title} | ${profile.name}`, project.description)
+  const nextProject = getNextProject(project)
 
   return (
     <main
       id="main"
       tabIndex={-1}
       className="case-study"
-      style={{ '--project': project.color } as React.CSSProperties}
+      style={{ '--project': project.color } as CSSProperties}
     >
       <header className="case-hero">
         <Link to="/#work">
@@ -31,8 +41,8 @@ function ProjectCaseStudy({ project }: { project: Project }) {
         <h1>{project.title}</h1>
         <p>{project.subtitle}</p>
         <div className="case-tags">
-          {project.stack.map((x) => (
-            <span key={x}>{x}</span>
+          {project.stack.map((tech) => (
+            <span key={tech}>{tech}</span>
           ))}
         </div>
         <div className="case-hero-visual">
@@ -50,13 +60,14 @@ function ProjectCaseStudy({ project }: { project: Project }) {
       <section className="case-content">
         <nav className="case-toc" aria-labelledby="case-toc-label">
           <span id="case-toc-label">On this page</span>
-          {['Problem', 'Features', 'Architecture', 'Testing', 'Learnings'].map(
-            (x) => (
-              <Link key={x} to={{ search, hash: `#${x.toLowerCase()}` }}>
-                {x}
-              </Link>
-            ),
-          )}
+          {caseStudySections.map((section) => (
+            <Link
+              key={section}
+              to={{ search, hash: `#${section.toLowerCase()}` }}
+            >
+              {section}
+            </Link>
+          ))}
         </nav>
         <div>
           <CaseBlock id="problem" index="01" title="Problem being addressed">
@@ -64,10 +75,10 @@ function ProjectCaseStudy({ project }: { project: Project }) {
           </CaseBlock>
           <CaseBlock id="features" index="02" title="Real features">
             <div className="feature-grid">
-              {project.features.map((x, i) => (
-                <div key={x}>
-                  <span>0{i + 1}</span>
-                  <p>{x}</p>
+              {project.features.map((feature, index) => (
+                <div key={feature}>
+                  <span>0{index + 1}</span>
+                  <p>{feature}</p>
                 </div>
               ))}
             </div>
@@ -79,10 +90,10 @@ function ProjectCaseStudy({ project }: { project: Project }) {
               infrastructure.
             </p>
             <div className="architecture">
-              {project.architecture.map((x, i) => (
-                <div key={x}>
-                  <span>{x}</span>
-                  {i < project.architecture.length - 1 && <ArrowRight />}
+              {project.architecture.map((layer, index) => (
+                <div key={layer}>
+                  <span>{layer}</span>
+                  {index < project.architecture.length - 1 && <ArrowRight />}
                 </div>
               ))}
             </div>
@@ -93,31 +104,19 @@ function ProjectCaseStudy({ project }: { project: Project }) {
           <CaseBlock id="learnings" index="05" title="Engineering learnings">
             <p>{project.learnings}</p>
           </CaseBlock>
-          {project.repo && (
-            <a
-              className="repo-cta"
-              href={project.repo}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+          {project.repository && (
+            <ExternalLink className="repo-cta" href={project.repository}>
               <Github /> Explore source on GitHub <ArrowUpRight />
-            </a>
+            </ExternalLink>
           )}
         </div>
       </section>
       <div className="next-project">
         <span>NEXT CASE STUDY</span>
-        {(() => {
-          const next =
-            projects[(projects.indexOf(project) + 1) % projects.length] ??
-            project
-          return (
-            <Link to={`/projects/${next.slug}`}>
-              {next.title}
-              <ArrowRight />
-            </Link>
-          )
-        })()}
+        <Link to={projectPath(nextProject.slug)}>
+          {nextProject.title}
+          <ArrowRight />
+        </Link>
       </div>
     </main>
   )
@@ -129,10 +128,10 @@ function CaseBlock({
   title,
   children,
 }: {
-  id: string
-  index: string
-  title: string
-  children: React.ReactNode
+  readonly id: string
+  readonly index: string
+  readonly title: string
+  readonly children: ReactNode
 }) {
   return (
     <article className="case-block">
@@ -142,26 +141,5 @@ function CaseBlock({
       </h2>
       {children}
     </article>
-  )
-}
-
-export function NotFound() {
-  usePageMetadata(
-    'Page not found | ' + profile.name,
-    'This portfolio page is unavailable.',
-  )
-
-  return (
-    <main className="not-found" id="main" tabIndex={-1}>
-      <span>404 / LOST NODE</span>
-      <h1>
-        This route left
-        <br />
-        the system.
-      </h1>
-      <Link to="/">
-        Return to portfolio <ArrowRight />
-      </Link>
-    </main>
   )
 }

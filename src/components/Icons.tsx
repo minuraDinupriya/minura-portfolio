@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 
-export function Github({ size = 24 }: { size?: number }) {
+export function Github({ size = 24 }: { readonly size?: number }) {
   return (
     <svg
       width={size}
@@ -17,7 +17,7 @@ export function Github({ size = 24 }: { size?: number }) {
   )
 }
 
-export function Linkedin({ size = 24 }: { size?: number }) {
+export function Linkedin({ size = 24 }: { readonly size?: number }) {
   return (
     <svg
       width={size}

@@ -13,7 +13,7 @@ import {
 
 export function Component() {
   usePageMetadata(
-    'Résumé | ' + profile.name,
+    `Résumé | ${profile.name}`,
     'Education, experience, and contact information for Minura Ranaweera.',
   )
 
@@ -32,18 +32,27 @@ export function Component() {
       <section aria-labelledby="resume-projects">
         <h2 id="resume-projects">Selected projects</h2>
         <ul>
-          {projects.map(({ slug, name, repository, summary, stack }) => (
-            <li key={slug}>
-              {repository ? (
-                <ExternalLink href={repository}>{name}</ExternalLink>
-              ) : (
-                <strong>{name}</strong>
-              )}
-              <p>
-                {summary} {stack.join(' · ')}
-              </p>
-            </li>
-          ))}
+          {projects.map(
+            ({
+              slug,
+              title,
+              repository,
+              resumeSummary,
+              stack,
+              resumeStack,
+            }) => (
+              <li key={slug}>
+                {repository ? (
+                  <ExternalLink href={repository}>{title}</ExternalLink>
+                ) : (
+                  <strong>{title}</strong>
+                )}
+                <p>
+                  {resumeSummary} {(resumeStack ?? stack).join(' · ')}
+                </p>
+              </li>
+            ),
+          )}
         </ul>
       </section>
       <section aria-labelledby="resume-skills">

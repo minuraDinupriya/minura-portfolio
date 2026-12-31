@@ -2355,7 +2355,7 @@ em {
   padding: 30px;
   font-size: 20px;
 }
-.repo-cta svg:last-child {
+.repo-cta svg:last-of-type {
   margin-left: auto;
 }
 .next-project {
