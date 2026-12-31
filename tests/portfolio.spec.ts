@@ -566,9 +566,8 @@ test('dynamic class updates keep revealed lab and showcase panels visible', asyn
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.addInitScript(() => sessionStorage.setItem('intro-seen', '1'))
   await page.goto('/')
-  const skip = page.getByRole('button', { name: /Skip intro/ })
-  if (await skip.isVisible().catch(() => false)) await skip.click()
 
   const showcase = page.locator('.showcase-shell')
   await showcase.scrollIntoViewIfNeeded()
