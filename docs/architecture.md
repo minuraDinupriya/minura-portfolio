@@ -16,4 +16,4 @@ Update `src/content/profile.ts` for identity, education, and experience; `src/co
 
 - **Static hosting:** A single build works without a server, accounts, or environment variables. The host must serve the SPA entry for direct requests to client-side routes.
 - **Client-rendered metadata:** The home title, description, and Open Graph fields are in the initial HTML. Individual routes set their browser titles and descriptions when rendered. If case studies need distinct social previews, consider prerendering their HTML.
-- **Styling and motion:** The Make export supplies the CSS tokens and responsive layouts. CSS and SVG drive the visual effects, with React state for the terminal, simulation, and technology selector. The fonts, favicon, and portrait are served locally.
+- **Styling and motion:** The Make export supplies the CSS tokens and responsive layouts. CSS and SVG drive the visual effects, with React state for the terminal and technology selector. The fonts, favicon, and portrait are served locally.
