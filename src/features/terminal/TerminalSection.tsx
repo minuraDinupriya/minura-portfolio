@@ -30,7 +30,7 @@ export function TerminalSection() {
   return (
     <section className="section terminal-section">
       <SectionHead
-        index="06"
+        index="05"
         label="DEVELOPER TERMINAL"
         title={
           <>

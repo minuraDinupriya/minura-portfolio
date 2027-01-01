@@ -562,7 +562,7 @@ test('respects reduced motion for reveals and Lost & Found SVG packet motion', a
   await expect(page.locator('#work animateMotion')).toHaveCount(0)
 })
 
-test('dynamic class updates keep revealed lab and showcase panels visible', async ({
+test('dynamic class updates keep revealed showcase panel visible', async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
@@ -574,23 +574,33 @@ test('dynamic class updates keep revealed lab and showcase panels visible', asyn
   await page.getByRole('tab', { name: /Lost & Found/ }).click()
   await expect(showcase).toHaveAttribute('data-revealed', 'true')
   await expect(showcase).toHaveCSS('opacity', '1')
-
-  const lab = page.locator('.lab-console')
-  await lab.scrollIntoViewIfNeeded()
-  await page.getByRole('button', { name: /Start simulation/ }).click()
-  await expect(lab).toHaveAttribute('data-revealed', 'true')
-  await expect(lab).toHaveCSS('opacity', '1')
-  await page.getByRole('button', { name: /Pause/ }).click()
 })
 
-test('steps through the engineering demo and accepts terminal commands', async ({
+test('display headings use transparent text selection backgrounds to prevent overlap', async ({
   page,
 }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: /Step through/ }).click()
-  await expect(page.locator('.lab-result')).toContainText('processing: true')
-  await page.getByRole('button', { name: /Reset/ }).click()
-  await expect(page.locator('.lab-result')).toContainText('waiting')
+  const backgrounds = await page.evaluate(() =>
+    [
+      '.hero h1 span',
+      '.hero h1 span:last-child',
+      '.projects-section .section-head h2',
+    ].map((selector) => {
+      const element = document.querySelector(selector)
+      return element
+        ? getComputedStyle(element, '::selection').backgroundColor
+        : null
+    }),
+  )
+  expect(backgrounds).toEqual([
+    'rgba(0, 0, 0, 0)',
+    'rgba(0, 0, 0, 0)',
+    'rgba(0, 0, 0, 0)',
+  ])
+})
+
+test('accepts terminal commands', async ({ page }) => {
+  await page.goto('/')
   const command = page.getByRole('textbox', { name: 'Terminal command' })
   await command.fill('help')
   await command.press('Enter')

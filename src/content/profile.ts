@@ -104,3 +104,11 @@ export const internship = {
     'Collaborated on development using GitHub, Jira, and Slack.',
   ],
 } as const
+
+export const portfolioArchitectureHighlights: readonly string[] = [
+  'React Router data-mode navigation',
+  'Typed, centralized portfolio content',
+  'CSS and SVG motion without a heavy 3D runtime',
+  'Accessible interactive controls',
+  'Responsive desktop, tablet, and mobile compositions',
+]
