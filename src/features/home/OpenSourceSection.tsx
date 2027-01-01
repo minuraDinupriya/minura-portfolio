@@ -14,7 +14,7 @@ export function OpenSourceSection() {
   return (
     <section className="section open-source">
       <SectionHead
-        index="07"
+        index="06"
         label="OPEN SOURCE / ENGINEERING ACTIVITY"
         title={
           <>

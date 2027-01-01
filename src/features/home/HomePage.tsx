@@ -1,7 +1,6 @@
 import { usePageMetadata } from '../../app/use-page-metadata'
 import { useRevealOnScroll } from '../../hooks/useRevealOnScroll'
 import { ContactSection } from '../contact/ContactSection'
-import { EngineeringLabSection } from '../engineering-lab/EngineeringLabSection'
 import { ProjectsSection } from '../projects/ProjectsSection'
 import { TerminalSection } from '../terminal/TerminalSection'
 import { JourneySection } from '../toolkit/JourneySection'
@@ -22,7 +21,6 @@ export function HomePage() {
       <HeroSection />
       <AboutSection />
       <ProjectsSection />
-      <EngineeringLabSection />
       <ToolkitConstellationSection />
       <JourneySection />
       <TerminalSection />

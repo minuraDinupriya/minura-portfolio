@@ -21,9 +21,9 @@ export function ToolkitConstellationSection() {
   const evidenceSlugs = evidenceProjects.map((project) => project.slug)
 
   return (
-    <section className="section toolkit">
+    <section id="expertise" tabIndex={-1} className="section toolkit">
       <SectionHead
-        index="04"
+        index="03"
         label="TECHNICAL TOOLKIT"
         title={
           <>

@@ -7,7 +7,7 @@ export function JourneySection() {
   return (
     <section id="experience" tabIndex={-1} className="section journey">
       <SectionHead
-        index="05"
+        index="04"
         label="EXPERIENCE & EDUCATION"
         title={
           <>

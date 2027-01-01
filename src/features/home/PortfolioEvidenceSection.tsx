@@ -1,4 +1,4 @@
-import { portfolioArchitectureHighlights } from '../../content/engineering-lab'
+import { portfolioArchitectureHighlights } from '../../content/profile'
 
 export function PortfolioEvidenceSection() {
   return (

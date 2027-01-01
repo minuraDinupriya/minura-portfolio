@@ -38,19 +38,19 @@ For browser tests, run `npx playwright install chromium` once, then `npm run bui
 
 The app uses React, strict TypeScript, Vite, React Router, Tailwind CSS, and native CSS and SVG. The portfolio reads its content from typed local modules and runs as a static site. Each feature owns its local state: a visitor’s skills selection and open menu do not require a global store. Project and résumé routes load on demand.
 
-| Path              | Responsibility                                                                      |
-| ----------------- | ----------------------------------------------------------------------------------- |
-| `src/app/`        | Routing, layout shell, navigation, not-found page, and metadata                     |
-| `src/features/`   | Home sections, project case studies, interactive lab, toolkit, terminal, and résumé |
-| `src/content/`    | Single-source typed profile, projects, skills, and lab content                      |
-| `src/components/` | Shared presentation components, icons, and fluid cursor                             |
-| `src/hooks/`      | Reusable hooks for pointer tilt, simulations, reveal observer, and terminal state   |
-| `src/assets/`     | Locally bundled portrait image                                                      |
-| `src/styles/`     | Responsive layout, animations, and accessibility styles                             |
-| `public/`         | Downloadable résumé                                                                 |
-| `tests/`          | Browser and accessibility tests                                                     |
-| `.github/`        | Quality checks, dependency updates, and pull request template                       |
-| `docs/`           | Architecture, testing, design, deployment, and interview notes                      |
+| Path              | Responsibility                                                       |
+| ----------------- | -------------------------------------------------------------------- |
+| `src/app/`        | Routing, layout shell, navigation, not-found page, and metadata      |
+| `src/features/`   | Home sections, project case studies, toolkit, terminal, and résumé   |
+| `src/content/`    | Single-source typed profile, projects, and skills content            |
+| `src/components/` | Shared presentation components, icons, and fluid cursor              |
+| `src/hooks/`      | Reusable hooks for pointer tilt, reveal observer, and terminal state |
+| `src/assets/`     | Locally bundled portrait image                                       |
+| `src/styles/`     | Responsive layout, animations, and accessibility styles              |
+| `public/`         | Downloadable résumé                                                  |
+| `tests/`          | Browser and accessibility tests                                      |
+| `.github/`        | Quality checks, dependency updates, and pull request template        |
+| `docs/`           | Architecture, testing, design, deployment, and interview notes       |
 
 The [architecture notes](docs/architecture.md) explain the route, state, and hosting choices.
 
